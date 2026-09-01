@@ -13,6 +13,7 @@ xsetroot -solid '#1e1e2e'
 
 compton &
 nitrogen --restore &
+killall dunst; dunst &
 setxkbmap -model pc104 -layout us,de -option grp:alt_space_toggle
 hc spawn sh ~/.config/polybar/desktop-launch.sh
 
@@ -188,6 +189,10 @@ hc rule floatplacement=smart
 hc rule windowtype~'_NET_WM_WINDOW_TYPE_(DIALOG|UTILITY|SPLASH)' floating=on
 hc rule windowtype='_NET_WM_WINDOW_TYPE_DIALOG' focus=on
 hc rule windowtype~'_NET_WM_WINDOW_TYPE_(NOTIFICATION|DOCK|DESKTOP)' manage=off
+
+# Zoom rules for screen share (fixes diagonal lines and tiling of overlays)
+hc rule instance~'cpt_frame_window|cpt_frame_xcb_window' manage=off
+hc rule class~'zoom|Zoom' floating=on
 
 hc set tree_style '╾│ ├└╼─┐'
 

@@ -19,6 +19,8 @@ alias kee='tresor ~/Database.kdbx'
 alias vim='nvim'
 alias fvim='nvim $(fzf)'
 
+alias bat='batcat'
+
 # Herbstclient
 alias hc='herbstclient'
 alias laptop='~/.config/herbstluftwm/switcher.py laptop && herbstclient reload'
@@ -34,8 +36,9 @@ alias dbs='zath ~/Documents/Studium/25wise/dbs/dbs_all_slides_ws26_handout.pdf'
 # alias algu='open ~/studium/algebra/ueb/*.pdf(om[1]) && c ~/studium/algebra/ueb/latex_exercises'
 
 # VSCode
-alias c='code'
-alias c.='code .'
+alias c='antigravity-ide'
+alias c.='antigravity-ide .'
+alias better='/home/paskal/scripts/antigravity/better.sh'
 
 # Git
 alias g='git'
@@ -67,7 +70,7 @@ alias cambridge='python ~/pallisupercoding/cambridge-cli/cambridge.py'
 alias blue='bluetuith'
 
 # Toggle opacity between 0.85 and 1
-alias opacity='~/pallisupercoding/opacity/opacity.py'
+alias opacity='/home/paskal/.pyenv/versions/3.10.15/bin/python ~/pallisupercoding/opacity/opacity.py'
 
 # Toggle fontsize between 8 and 11
 alias fontsize='~/pallisupercoding/fontsize/fontsize.py'

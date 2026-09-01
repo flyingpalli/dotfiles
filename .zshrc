@@ -141,7 +141,7 @@ export PATH="$PATH:$HOME/scripts"
 export LESS="-Xr"
 
 # fuck
-eval $(thefuck --alias)
+# eval $(thefuck --alias)
 
 # export PATH=$PATH:/home/pth/.spicetify
 
@@ -159,3 +159,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 [ -f "/home/paskal/.ghcup/env" ] && . "/home/paskal/.ghcup/env" # ghcup-env
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/paskal/.local/bin:$PATH"

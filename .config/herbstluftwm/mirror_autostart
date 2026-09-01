@@ -13,6 +13,7 @@ xsetroot -solid '#1e1e2e'
 
 compton &
 nitrogen --restore &
+killall dunst; dunst &
 setxkbmap -model pc104 -layout us,de -option grp:alt_space_toggle
 hc spawn sh ~/.config/polybar/mirror-launch.sh
 
@@ -21,7 +22,7 @@ hc detect_monitors
 xrandr \
  --dpi 156 \
  --output eDP-1 --mode 1920x1080 --rate 60 --pos 0x0 --primary \
- --output DP-1 --mode 1920x1080 --rate 75 --pos 0x0 \
+ --output DP-1 --mode 1920x1080 --rate 60 --pos 0x0 \
  --output HDMI-1 --off \
  --output DP-2 --off
 
@@ -187,6 +188,10 @@ hc rule floatplacement=smart
 hc rule windowtype~'_NET_WM_WINDOW_TYPE_(DIALOG|UTILITY|SPLASH)' floating=on
 hc rule windowtype='_NET_WM_WINDOW_TYPE_DIALOG' focus=on
 hc rule windowtype~'_NET_WM_WINDOW_TYPE_(NOTIFICATION|DOCK|DESKTOP)' manage=off
+
+# Zoom rules for screen share (fixes diagonal lines and tiling of overlays)
+hc rule instance~'cpt_frame_window|cpt_frame_xcb_window' manage=off
+hc rule class~'zoom|Zoom' floating=on
 
 hc set tree_style '╾│ ├└╼─┐'
 

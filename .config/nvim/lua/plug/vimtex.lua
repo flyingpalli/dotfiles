@@ -5,6 +5,6 @@ return {
   init = function()
     -- VimTeX configuration goes here, e.g.
     vim.g.vimtex_view_method = 'zathura'
-    vim.g.vimtex_quickfix_enabled = false
+    vim.g.vimtex_quickfix_enabled = true
   end,
 }
