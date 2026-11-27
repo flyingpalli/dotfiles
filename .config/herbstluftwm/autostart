@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Unified herbstluftwm autostart (Catppuccin Mocha Mauve)
+
+hc() {
+    herbstclient "$@"
+}
+
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/herbstluftwm"
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}"
+mkdir -p "$CACHE_DIR"
+
+hc emit_hook reload
+
+# Determine active display profile (persisted in ~/.cache/hlwm-profile)
+if [ -r "$CACHE_DIR/hlwm-profile" ]; then
+    PROFILE="$(cat "$CACHE_DIR/hlwm-profile")"
+elif xrandr --query 2>/dev/null | grep -q "^HDMI-1 connected"; then
+    PROFILE="desktop"
+else
+    PROFILE="laptop"
+fi
+
+case "$PROFILE" in
+    laptop|desktop|mirror) ;;
+    *) PROFILE="laptop" ;;
+esac
+
+# Ensure profile-specific cache files exist for Rofi and Alacritty
+if [ ! -f "$CACHE_DIR/rofi-profile.rasi" ] || [ ! -f "$CACHE_DIR/alacritty-font.toml" ]; then
+    "$CONF_DIR/switcher.py" "$PROFILE"
+fi
+
+# Solid Catppuccin Base root fallback before wallpaper loads
+xsetroot -solid '#1e1e2e'
+
+# Display layout and DPI
+# shellcheck source=/dev/null
+source "$CONF_DIR/profiles/${PROFILE}.sh"
+
+# Keyboard layout (US / DE toggle via Alt+Space)
+setxkbmap -model pc104 -layout us,de -option grp:alt_space_toggle
+
+# Restart compositor cleanly (picom GLX + rounded corners + dual_kawase blur)
+pkill -x compton 2>/dev/null || true
+pkill -x picom 2>/dev/null || true
+picom --experimental-backends --config "${XDG_CONFIG_HOME:-$HOME/.config}/picom/picom.conf" -b
+
+# Wallpaper
+nitrogen --restore &
+
+# Notification daemon
+pkill -x dunst 2>/dev/null || true
+dunst &
+
+# Automatic screen lock on suspend/lid close
+if command -v xss-lock >/dev/null 2>&1; then
+    pkill -x xss-lock 2>/dev/null || true
+    xss-lock --transfer-sleep-lock -- "$CONF_DIR/scripts/lock.sh" &
+fi
+
+# Modular WM configuration
+# shellcheck source=/dev/null
+source "$CONF_DIR/keybinds.sh"
+# shellcheck source=/dev/null
+source "$CONF_DIR/theme.sh"
+# shellcheck source=/dev/null
+source "$CONF_DIR/rules.sh"
+
+# Floating bottom Polybar
+hc spawn "${XDG_CONFIG_HOME:-$HOME/.config}/polybar/launch.sh" "$POLYBAR_BAR"
+
+hc unlock

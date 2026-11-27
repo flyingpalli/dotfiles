@@ -1,49 +1,49 @@
 #!/usr/bin/env bash
+# Catppuccin Mocha Mauve compact rounded-rectangle workspace badges for herbstluftwm
+
+BAR_BG="#181825"
+LEFT_CAP=""
+RIGHT_CAP=""
+
+render_badge() {
+    local name="$1"
+    local bg="$2"
+    local fg="$3"
+    printf '%%{A1:herbstclient use %s:}%%{T4}%%{F%s}%s%%{F-}%%{T-}%%{B%s}%%{o%s}%%{+o}%%{u%s}%%{+u}%%{T3}%%{F%s}%s%%{F-}%%{T-}%%{-u}%%{-o}%%{B-}%%{T4}%%{F%s}%s%%{F-}%%{T-}%%{A} ' \
+        "$name" "$bg" "$LEFT_CAP" "$bg" "$BAR_BG" "$BAR_BG" "$fg" "$name" "$bg" "$RIGHT_CAP"
+}
 
 herbstclient --idle "tag_*" 2>/dev/null | {
-
     while true; do
-        # Read tags into $tags as array
         IFS=$'\t' read -ra tags <<< "$(herbstclient tag_status)"
-        {
-            for i in "${tags[@]}" ; do
-                # Read the prefix from each tag and render them according to that prefix
-                case ${i:0:1} in
-                    '#')
-                        # the tag is viewed on the focused monitor
-                        # TODO Add your formatting tags for focused workspaces
-                        echo "%{F#000}%{B#cba6f7}%{U#F28D35}" # Add your formatting tags for empty workspaces
-                        ;;
-                    ':')
-                        # : the tag is not empty
-                        # TODO Add your formatting tags for occupied workspaces
-                        echo "%{F#cdd6f7}%{B#313244}" # Add your formatting tags for empty workspaces
-                        ;;
-                    '!')
-                        # ! the tag contains an urgent window
-                        # TODO Add your formatting tags for workspaces with the urgent hint
-                        ;;
-                    '-')
-                        # - the tag is viewed on a monitor that is not focused
-                        # TODO Add your formatting tags for visible but not focused workspaces
-                        echo "%{F#cdd6f7}%{B#6c7086}" # Add your formatting tags for empty workspaces
-                        ;;
-                    *)
-                        # . the tag is empty
-                        # There are also other possible prefixes but they won't appear here
-                        echo "%{F#cdd6f7}%{B-}" # Add your formatting tags for empty workspaces
-                        ;;
-                esac
-
-                echo "%{A1:herbstclient use ${i:1}:}  ${i:1}  %{A -u -o F- B-}"
-            done
-
-            echo "%{F-}%{B-}"
-        } | tr -d "\n"
-
-    echo
-
-    # wait for next event from herbstclient --idle
-    read -r || break
-done
+        out=""
+        for i in "${tags[@]}"; do
+            state="${i:0:1}"
+            name="${i:1}"
+            case "$state" in
+                '#')
+                    # Active tag on focused monitor (Mauve badge, Crust bold glyph)
+                    out+="$(render_badge "$name" "#cba6f7" "#11111b")"
+                    ;;
+                ':')
+                    # Occupied tag (Surface0 badge, Text glyph)
+                    out+="$(render_badge "$name" "#313244" "#cdd6f4")"
+                    ;;
+                '!')
+                    # Urgent tag (Red badge, Crust bold glyph)
+                    out+="$(render_badge "$name" "#f38ba8" "#11111b")"
+                    ;;
+                '-')
+                    # Visible on unfocused monitor (Surface1 badge, Subtext1 glyph)
+                    out+="$(render_badge "$name" "#45475a" "#bac2de")"
+                    ;;
+                *)
+                    # Empty tag (minimal Overlay0 glyph)
+                    out+="%{A1:herbstclient use ${name}:}%{O4}%{F#6c7086}${name}%{F-}%{O4}%{A} "
+                    ;;
+            esac
+        done
+        printf '%s\n' "$out"
+        read -r || break
+    done
 } 2>/dev/null

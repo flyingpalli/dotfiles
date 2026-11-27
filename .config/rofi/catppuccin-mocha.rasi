@@ -1,123 +1,122 @@
+/* Catppuccin Mocha Mauve - Modern Floating Modal */
+
 * {
-    background-color:     #1e1e2e;
-    foreground:           #1e1e2e;
-    background:           #181825;
-    normal-background:    #1e1e2e;
-    normal-foreground:    #cdd6f4;
-    alternate-background: #181825;
-    alternate-foreground: #cdd6f4;
-    selected-background:  #313244;
-    selected-foreground:  #cba6f7;
-    separatorcolor:       #cba6f7;
-}
-element {
-    padding: 5px ;
-    // cursor:  pointer;
-    spacing: 5px ;
-    border:  0;
-}
-element-icon {
+    bg-col:        #1e1e2ee6;
+    bg-alt:        #181825ff;
+    surface0:      #313244ff;
+    surface1:      #45475aff;
+    overlay0:      #6c7086ff;
+    fg-col:        #cdd6f4ff;
+    fg-muted:      #a6adc8ff;
+    mauve:         #cba6f7ff;
+    crust:         #11111bff;
+    red:           #f38ba8ff;
+
     background-color: transparent;
-    size:             30;
-    cursor:           inherit;
-    text-color:       inherit;
+    text-color:       @fg-col;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
 }
-element normal {
-    background-color: var(normal-background);
-    text-color:       var(normal-foreground);
-}
-element selected {
-    background-color: var(selected-background);
-    text-color:       var(selected-foreground);
-}
-element alternate.normal {
-    background-color: var(alternate-background);
-    text-color:       var(alternate-foreground);
-}
-element-text {
-    background-color: transparent;
-    cursor:           inherit;
-    highlight:        inherit;
-    text-color:       inherit;
-}
+
 window {
-    padding:          5;
-    background-color: var(background);
-    border:           5;
+    location:         north;
+    anchor:           north;
+    y-offset:         140px;
+    width:            580px;
+    border-radius:    14px;
+    border:           2px solid;
+    border-color:     @mauve;
+    background-color: @bg-col;
+    padding:          18px;
 }
+
 mainbox {
-    padding: 0;
-    border:  0;
+    spacing:          14px;
+    children:         [ "inputbar", "message", "listview" ];
 }
-message {
-    padding:      1px ;
-    border-color: var(separatorcolor);
-    border:       2px dash 0px 0px ;
-}
-textbox {
-    text-color: var(foreground);
-}
-listview {
-    padding:      2px 0px 0px ;
-    scrollbar:    true;
-    border-color: var(separatorcolor);
-    spacing:      2px ;
-    fixed-height: 0;
-    border:       2px 0px 0px 0px ;
-}
-scrollbar {
-    width:        4px ;
-    padding:      0;
-    handle-width: 8px ;
-    border:       0;
-    handle-color: var(normal-foreground);
-}
-sidebar {
-    border-color: var(separatorcolor);
-    border:       2px dash 0px 0px ;
-}
-button {
-    cursor:     pointer;
-    spacing:    0;
-    text-color: var(normal-foreground);
-}
-num-filtered-rows {
-    expand:     false;
-    text-color: Gray;
-}
-num-rows {
-    expand:     false;
-    text-color: Gray;
-}
-textbox-num-sep {
-    expand:     false;
-    str:        "/";
-    text-color: Gray;
-}
+
 inputbar {
-    padding:    9px ;
-    spacing:    20px ;
-    text-color: var(normal-foreground);
-    // children:   [ "prompt","textbox-prompt-colon","entry","num-filtered-rows","textbox-num-sep","num-rows","case-indicator" ];
+    background-color: @surface0;
+    border-radius:    10px;
+    padding:          12px 16px;
+    spacing:          12px;
+    children:         [ "prompt", "entry" ];
 }
-case-indicator {
-    spacing:    0;
-    text-color: var(normal-foreground);
-}
-entry {
-    text-color:        var(normal-foreground);
-    cursor:            text;
-    spacing:           0;
-    placeholder-color: Gray;
-    placeholder:       "Type to filter";
-}
+
 prompt {
-    spacing:    0;
-    text-color: var(normal-foreground);
+    text-color:       @mauve;
+    font:             "JetBrainsMono Nerd Font Bold 14";
+    vertical-align:   0.5;
 }
-textbox-prompt-colon {
-    margin:     0px 0px 0px 0px;
-    expand:     false;
-    str:        ":";
-    text-color: inherit;
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @overlay0;
+    text-color:        @fg-col;
+    vertical-align:    0.5;
+    cursor:            text;
+}
+
+message {
+    background-color: @surface0;
+    border-radius:    8px;
+    padding:          8px 12px;
+}
+
+textbox {
+    text-color:       @fg-muted;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    fixed-height:     false;
+    dynamic:          true;
+    scrollbar:        false;
+    spacing:          4px;
+}
+
+element {
+    padding:          10px 14px;
+    spacing:          12px;
+    border-radius:    10px;
+    background-color: transparent;
+    text-color:       @fg-col;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg-col;
+}
+
+element selected.normal {
+    background-color: @surface0;
+    text-color:       @mauve;
+    border:           0px 0px 0px 3px solid;
+    border-color:     @mauve;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    text-color:       @red;
+}
+
+element selected.urgent {
+    background-color: @red;
+    text-color:       @crust;
+}
+
+element-icon {
+    size:             24px;
+    vertical-align:   0.5;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+    highlight:        bold #cba6f7;
 }

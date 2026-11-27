@@ -1,0 +1,15 @@
+configuration {
+    modi: "drun,run,window";
+    icon-theme: "Papirus-Dark";
+    show-icons: true;
+    drun-display-format: "{name}";
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "󰍉";
+    display-run: "󰆍";
+    display-window: "󱂬";
+    font: "Inter Medium 12";
+}
+
+@theme "catppuccin-mocha"
+@import "~/.cache/rofi-profile.rasi"

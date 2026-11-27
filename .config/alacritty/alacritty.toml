@@ -1,3 +1,6 @@
+[general]
+import = [ "/home/paskal/.config/alacritty/catppuccin-mocha.toml", "/home/paskal/.cache/alacritty-font.toml",]
+
 [colors]
 draw_bold_text_with_bright_colors = true
 
@@ -7,29 +10,39 @@ TERM = "xterm-256color"
 [window]
 decorations = "None"
 opacity = 0.85
+blur = true
 startup_mode = "Maximized"
 
 [font]
 size = 14.0
 
-[general]
-import = [ "/home/paskal/.config/alacritty/catppuccin-mocha.toml",]
+[window.padding]
+x = 10
+y = 6
+
+[font.offset]
+x = 0
+y = 2
+
+[font.glyph_offset]
+x = 0
+y = 1
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
 
 [font.bold]
 family = "JetBrainsMono Nerd Font"
 style = "Bold"
 
-[font.bold_italic]
-family = "JetBrainsMono Nerd Font"
-style = "Bold Italic"
-
 [font.italic]
 family = "JetBrainsMono Nerd Font"
 style = "Italic"
 
-[font.normal]
+[font.bold_italic]
 family = "JetBrainsMono Nerd Font"
-style = "Regular"
+style = "Bold Italic"
 
 [terminal.shell]
 program = "/bin/zsh"

@@ -1,7 +1,18 @@
+include catppuccin-mocha
+
 unmap f
-set statusbar-h-padding 0
-set statusbar-v-padding 0
-set page-padding 1
+set statusbar-h-padding 10
+set statusbar-v-padding 6
+set page-padding 8
+set scroll-step 50
+set recolor-keephue true
+set statusbar-home-tilde true
+set adjust-open "best-fit"
+set guioptions none
+set font "Inter normal 10"
+set sandbox none
+set selection-clipboard clipboard
+
 map u navigate previous
 map d navigate next
 map D toggle_page_mode
@@ -11,14 +22,3 @@ map K zoom in
 map J zoom out
 map i recolor
 map p print
-
-# set recolor true
-include catppuccin-mocha
-
-set adjust-open "best-fit"
-set guioptions none
-set font "JetBrains Mono normal 10"
-
-set sandbox none
-
-set selection-clipboard clipboard
