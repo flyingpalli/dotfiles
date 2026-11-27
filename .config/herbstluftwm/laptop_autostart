@@ -195,6 +195,9 @@ hc rule windowtype~'_NET_WM_WINDOW_TYPE_(NOTIFICATION|DOCK|DESKTOP)' manage=off
 hc rule instance~'cpt_frame_window|cpt_frame_xcb_window' manage=off
 hc rule class~'zoom|Zoom' floating=on
 
+# Spotifast rule
+hc rule class~'[Ss]potifast' tag="${tag_names[8]}"
+
 hc set tree_style '╾│ ├└╼─┐'
 
 # unlock, just to be sure
